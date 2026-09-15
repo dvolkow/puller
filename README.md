@@ -111,7 +111,7 @@ end
 ### Configuration
 
 ```elixir
-config :my_app,
+config :puller,
   queues_num: 2, # default queues num
   workers_num: 4 # default workers num
 ```

@@ -52,6 +52,13 @@ defmodule Mix.Tasks.Puller.Gen.Worker do
     defmodule #{module_name} do
       use Puller.Worker,
         worker: #{module_name}
+
+      @impl true
+      def callback() do
+        Logger.info("[#{inspect(self())}] callback has been called")
+        # or nil
+        :ok
+      end
     end
     """
 
@@ -66,7 +73,7 @@ defmodule Mix.Tasks.Puller.Gen.Worker do
     defmodule #{module_name}.Supervisor do
       use Puller.Worker.Supervisor,
         worker: #{module_name},
-        size: Application.fetch_env!(:puller, :worker_num)
+        size: Application.fetch_env!(:puller, :workers_num)
     end
     """
 

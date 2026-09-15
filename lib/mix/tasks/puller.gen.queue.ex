@@ -74,7 +74,7 @@ defmodule Mix.Tasks.Puller.Gen.Queue do
     defmodule #{module_name}.Supervisor do
       use Puller.Queue.Supervisor,
         queue: #{module_name},
-        size: Application.fetch_env!(:puller, :queue_num)
+        size: Application.fetch_env!(:puller, :queues_num)
     end
     """
 
