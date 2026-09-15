@@ -5,7 +5,7 @@ defmodule Puller.Support.TestWorker do
   alias Puller.Support.{TestQueue, TestStorage}
 
   @impl true
-  def callback do
+  def callback(_meta) do
     case TestQueue.get() do
       {:ok, data} ->
         Logger.debug("fetched test data #{inspect(data)} from TestQueue")
@@ -16,5 +16,10 @@ defmodule Puller.Support.TestWorker do
         Logger.debug("fetched nil test data from TestQueue")
         nil
     end
+  end
+
+  @impl true
+  def before_init(_opts) do
+    nil
   end
 end

@@ -1,5 +1,6 @@
 defmodule Puller.Worker do
-  @callback callback() :: nil | :ok
+  @callback callback(any()) :: nil | :ok
+  @callback before_init(Keyword.t()) :: any()
   defmacro __using__(_opts) do
     quote location: :keep do
       @behaviour Puller.Worker
@@ -15,6 +16,7 @@ defmodule Puller.Worker do
       @impl true
       def init(opts) do
         id = opts |> Keyword.get(:id)
+        meta = before_init(opts)
         Process.send_after(self(), :pull, @timeout)
 
         Puller.Telemetry.event(:worker, :init, %{ts: DateTime.utc_now()}, %{
@@ -22,12 +24,12 @@ defmodule Puller.Worker do
           module: __MODULE__
         })
 
-        {:ok, id}
+        {:ok, %{id: id, meta: meta}}
       end
 
       @impl true
-      def handle_info(:pull, id) do
-        case callback() do
+      def handle_info(:pull, %{id: id, meta: meta} = state) do
+        case callback(meta) do
           nil ->
             Process.send_after(self(), :pull, @timeout)
 
@@ -35,7 +37,7 @@ defmodule Puller.Worker do
             Process.send(self(), :pull, [])
         end
 
-        {:noreply, id}
+        {:noreply, state}
       end
 
       @impl true

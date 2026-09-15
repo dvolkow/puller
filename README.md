@@ -65,9 +65,15 @@ defmodule MyApp.Worker do
     size: 4  # size of parallel workers
 
   @impl true
-  def callback() do
-    # here are your logic:
+  def callback(_meta) do
+    # here are your logic for fetch and handle data:
     :ok
+  end
+
+  @impl true
+  def before_init(_opts) do
+    # here are your logic for init meta into worker state:
+    nil
   end
 end
 ```
@@ -122,7 +128,7 @@ config :puller,
 
 2. Getting a task: Worker calls `MyApp.Queue.get()` → Router forwards to a storage → Storage returns the next task.
 
-3. Processing: Worker processes the task when calls `callback/0`.
+3. Processing: Worker processes the task when calls `callback/1`.
 
 ## Supervision tree
 

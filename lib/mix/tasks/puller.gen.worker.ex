@@ -54,10 +54,15 @@ defmodule Mix.Tasks.Puller.Gen.Worker do
         worker: #{module_name}
 
       @impl true
-      def callback() do
+      def callback(_meta) do
         Logger.info("[#{inspect(self())}] callback has been called")
         # or nil
         :ok
+      end
+
+      @impl true
+      def before_init(_opts) do
+        nil
       end
     end
     """
