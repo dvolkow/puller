@@ -44,6 +44,7 @@ defmodule Puller.Telemetry do
     attach("term_w", [:puller, :worker, :terminate])
     attach("init_q", [:puller, :queue, :init])
     attach("term_q", [:puller, :queue, :terminate])
+    attach("enqueue", [:puller, :queue, :enqueue])
     {:ok, %{}}
   end
 
@@ -84,6 +85,17 @@ defmodule Puller.Telemetry do
       ) do
     safe_incr(:queue_terminates)
     set({:queue_terminate, module, id}, measurements)
+  end
+
+  def handle_event(
+        [:puller, :queue, :enqueue],
+        %{ts: ts},
+        %{module: module},
+        _config
+      ) do
+    safe_incr(:enqueued_total)
+    safe_incr({:enqueued, module})
+    set({:last_enqueued, module}, ts)
   end
 
   defp safe_incr(metric, count \\ 1) do

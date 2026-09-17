@@ -31,6 +31,10 @@ defmodule Puller.Queue do
 
       @impl true
       def handle_cast({:put, url}, %{queue: queue, queue_len: queue_len} = state) do
+        Puller.Telemetry.event(:queue, :enqueue, %{ts: DateTime.utc_now()}, %{
+          module: __MODULE__
+        })
+
         {:noreply, %{state | queue: :queue.in(url, queue), queue_len: queue_len + 1}}
       end
 
