@@ -57,9 +57,6 @@ defmodule Mix.Tasks.Puller.Gen.Queue do
     defmodule #{module_name} do
       use Puller.Queue,
         queue: #{module_name}
-
-      # Если нужна кастомная логика — добавь её сюда.
-      # Например, можно переопределить handle_call или handle_cast.
     end
     """
 
